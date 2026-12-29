@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Config } from "@/app/lib/config";
+import MotionProvider from "@/app/components/MotionProvider";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -13,7 +14,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Ladi (Layanan Digital) — Bisnis Anda Hidup di Internet Global",
+  title: "Ladi (Layanan Digital): Bisnis Anda Hidup di Internet Global",
   description:
     "Ladi adalah konsultan dan mitra digitalisasi resmi bagi pemilik usaha dan UMKM di Indonesia. Pembuatan website cepat, pendaftaran Google Business resmi, dan optimasi peta digital.",
   keywords: [
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     canonical: Config.siteUrl,
   },
   openGraph: {
-    title: "Ladi (Layanan Digital) — Bisnis Anda Hidup di Internet Global",
+    title: "Ladi (Layanan Digital): Bisnis Anda Hidup di Internet Global",
     description:
       "Mitra teknologi ramah bagi pemilik usaha di Indonesia. Hadirkan bisnis Anda di Google dan raih pelanggan baru setiap hari.",
     url: Config.siteUrl,
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ladi (Layanan Digital) — Bisnis Anda Hidup di Internet Global",
+    title: "Ladi (Layanan Digital): Bisnis Anda Hidup di Internet Global",
     description:
       "Mitra teknologi ramah bagi pemilik usaha di Indonesia. Hadirkan bisnis Anda di Google dan raih pelanggan baru setiap hari.",
   },
@@ -111,7 +112,7 @@ export default function RootLayout({
       {
         "@type": "ProfessionalService",
         "@id": `${Config.siteUrl}/#localservice`,
-        name: "Ladi (Layanan Digital) — Jasa Pembuatan Website & Digitalisasi UMKM",
+        name: "Ladi (Layanan Digital): Jasa Pembuatan Website & Digitalisasi UMKM",
         url: Config.siteUrl,
         logo: `${Config.siteUrl}/logo.png`,
         image: `${Config.siteUrl}/logo.png`,
@@ -187,7 +188,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
         />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

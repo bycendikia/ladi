@@ -1,107 +1,88 @@
+import { Check, X } from "lucide-react";
+import { buttonVariants } from "./ui/button";
+
+const comparisons = [
+  {
+    aspect: "Setelah website jadi",
+    other: "Proyek selesai, tidak ada pendampingan.",
+    ladi: "Didampingi, dirawat, dan bisa dihubungi saat butuh bantuan.",
+  },
+  {
+    aspect: "Laporan hasil",
+    other: "Tidak ada ukuran performa yang jelas.",
+    ladi: "Laporan pengunjung dan klik WhatsApp dikirim setiap bulan.",
+  },
+  {
+    aspect: "Bahasa komunikasi",
+    other: "Banyak istilah teknis yang membingungkan.",
+    ladi: "Dijelaskan dengan bahasa bisnis sehari-hari.",
+  },
+  {
+    aspect: "Kepemilikan aset",
+    other: "Sering terkunci di akun vendor.",
+    ladi: "Domain, website, dan konten 100% milik Anda.",
+  },
+];
+
 export default function WhyChooseSection() {
-  const points = [
-    {
-      title: "Bukan Vendor Sekali Jadi, Kami Mendampingi",
-      desc: "Freelancer lain selesai buat langsung pergi. Ladi terus mendampingi bisnis Anda dan siap dihubungi jika butuh bantuan.",
-    },
-    {
-      title: "Laporan Dampak Nyata Setiap Bulan",
-      desc: "Anda menerima laporan jelas di WhatsApp: berapa banyak orang yang mencari, melihat, dan menelepon usaha Anda.",
-    },
-    {
-      title: "Tanpa Bahasa Komputer yang Membingungkan",
-      desc: "Kami gunakan bahasa bisnis sehari-hari yang mudah dipahami. Anda tidak perlu pusing soal istilah teknis.",
-    },
-    {
-      title: "Hak Milik Penuh Aset Anda",
-      desc: "Nama website, domain, dan isi konten 100% milik Anda seutuhnya. Tidak ada sistem sewa tersembunyi.",
-    },
-  ];
-
   return (
-    <section id="keunggulan" className="py-24 md:py-32 bg-[#f8fafc] border-b border-slate-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: 4 Key Points */}
-          <div className="lg:col-span-7 space-y-6">
-            <span className="section-sublabel">
-              MENGAPA PILIH LADI
-            </span>
+    <section id="keunggulan" className="py-20 md:py-24 bg-white border-b border-slate-200">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-10">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#c2410c]">
+            Kenapa Ladi
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight mt-2">
+            Bukan sekadar bikin website, kami dampingi usaha Anda.
+          </h2>
+        </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
-              Bukan Cuma Bikin Website, <br />
-              <span className="text-[#1853a7]">Kami Dampingi Usaha Anda.</span>
-            </h2>
-
-            <div className="decorative-line" />
-
-            <div className="space-y-4 pt-2">
-              {points.map((pt, i) => (
-                <div
-                  key={i}
-                  className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex items-start gap-4 corporate-card"
-                >
-                  <div className="w-8 h-8 rounded-full bg-orange-100 text-[#c2410c] font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
-                    ✓
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900">
-                      {pt.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                      {pt.desc}
-                    </p>
-                  </div>
-                </div>
+        <div className="overflow-x-auto rounded-2xl border border-slate-200">
+          <table className="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr className="bg-slate-50 border-b border-slate-200">
+                <th className="py-3.5 px-5 font-semibold text-slate-600 w-[26%]">
+                  Aspek
+                </th>
+                <th className="py-3.5 px-5 font-semibold text-slate-600 w-[35%]">
+                  Vendor Biasa
+                </th>
+                <th className="py-3.5 px-5 font-bold text-[#1853a7] w-[39%]">
+                  Ladi (Layanan Digital)
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              {comparisons.map((row) => (
+                <tr key={row.aspect} className="bg-white">
+                  <td className="py-4 px-5 font-semibold text-slate-900 align-top">
+                    {row.aspect}
+                  </td>
+                  <td className="py-4 px-5 text-slate-600 align-top">
+                    <span className="inline-flex items-start gap-2">
+                      <X className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{row.other}</span>
+                    </span>
+                  </td>
+                  <td className="py-4 px-5 text-slate-900 font-medium align-top bg-blue-50/40">
+                    <span className="inline-flex items-start gap-2">
+                      <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{row.ladi}</span>
+                    </span>
+                  </td>
+                </tr>
               ))}
-            </div>
-          </div>
+            </tbody>
+          </table>
+        </div>
 
-          {/* Right Column: Comparison Card (Vendor Lain vs Ladi) */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-[#0f172a] text-white p-7 sm:p-8 shadow-2xl border border-slate-800 space-y-6">
-              <div>
-                <span className="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider block mb-1">
-                  PERBEDAAN NYATA
-                </span>
-                <h3 className="text-2xl font-bold text-white">
-                  Vendor Biasa vs Ladi
-                </h3>
-              </div>
-
-              <div className="space-y-4 text-xs sm:text-sm pt-2 border-t border-slate-800">
-                <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/80">
-                  <div className="text-slate-300 font-medium">Vendor / Jasa Lain:</div>
-                  <div className="text-slate-200 font-semibold mt-1">✗ Selesai bikin website, urusan selesai.</div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-[#1853a7]/30 border border-[#1853a7]/60">
-                  <div className="text-amber-300 font-bold">Ladi (Layanan Digital):</div>
-                  <div className="text-white font-semibold mt-1">✓ Dibuatkan, dirawat, dan dilaporkan dampaknya tiap bulan.</div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/80">
-                  <div className="text-slate-300 font-medium">Vendor / Jasa Lain:</div>
-                  <div className="text-slate-200 font-semibold mt-1">✗ Bahasa teknis sulit dimengerti.</div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-[#1853a7]/30 border border-[#1853a7]/60">
-                  <div className="text-amber-300 font-bold">Ladi (Layanan Digital):</div>
-                  <div className="text-white font-semibold mt-1">✓ Komunikasi santai dan langsung bantu atasi masalah Anda.</div>
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <a
-                  href="#konsultasi"
-                  aria-label="Konsultasi gratis dengan tim Ladi sekarang"
-                  className="block w-full py-3.5 text-center rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-xs uppercase tracking-wider transition-all"
-                >
-                  Konsultasi dengan Teman Ladi →
-                </a>
-              </div>
-            </div>
-          </div>
+        <div className="mt-8 flex justify-end">
+          <a
+            href="#konsultasi"
+            className={buttonVariants({ variant: "default" })}
+          >
+            Tanya Tim Ladi
+          </a>
         </div>
       </div>
     </section>

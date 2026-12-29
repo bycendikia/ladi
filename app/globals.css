@@ -20,6 +20,44 @@ html {
   color: var(--ladi-text-primary);
 }
 
+@layer base {
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1853a7;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
   background-color: #f8fafc;
@@ -93,6 +131,30 @@ h1, h2, h3, h4, h5, h6 {
 /* Navbar white gradient */
 .fasel-white-gradient-nav {
   background: linear-gradient(180deg, #ffffff 0%, rgba(248, 250, 252, 0.96) 100%);
+}
+
+/* Subtle light blueprint grid & dot-field patterns (Yamama + MTX inspired) */
+.bg-ladi-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 83, 167, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 83, 167, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-ladi-dots {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glowing AI Assistant Orb */
+.ladi-orb {
+  background:
+    radial-gradient(circle at 30% 28%, #93c5fd 0%, #3b82f6 28%, #1853a7 58%, #0f172a 92%);
+  box-shadow:
+    inset -6px -8px 16px rgba(15, 23, 42, 0.55),
+    inset 4px 5px 12px rgba(255, 255, 255, 0.45),
+    0 10px 28px -6px rgba(24, 83, 167, 0.45),
+    0 0 0 1px rgba(24, 83, 167, 0.14);
 }
 
 /* Custom scrollbar */

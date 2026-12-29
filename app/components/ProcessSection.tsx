@@ -1,90 +1,149 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { animate, stagger } from "animejs";
+import { ShieldCheck } from "lucide-react";
+import { buttonVariants } from "./ui/button";
+
+const steps = [
+  {
+    num: "01",
+    title: "Audit Gratis (15 Menit)",
+    desc: "Kirim nama usaha via WhatsApp. Kami cek 10 titik penting kehadiran digital Anda tanpa biaya.",
+  },
+  {
+    num: "02",
+    title: "Rekomendasi yang Pas",
+    desc: "Kami jelaskan apa yang perlu diperbaiki dengan bahasa sederhana dan pilihan paket yang sesuai.",
+  },
+  {
+    num: "03",
+    title: "Pengerjaan Terpantau",
+    desc: "Tim Ladi membangun website dan menyiapkan Google Maps Anda dengan update berkala.",
+  },
+  {
+    num: "04",
+    title: "Tayang & Laporan Bulanan",
+    desc: "Website siap dipakai. Kami pandu penggunaannya dan kirim laporan angka tiap bulan.",
+  },
+];
+
 export default function ProcessSection() {
-  const steps = [
-    {
-      num: "01",
-      title: "Audit Gratis (15 Menit)",
-      desc: "Kirim nama usaha Anda via WhatsApp. Kami periksa 10 titik penting kehadiran digital tanpa pungutan biaya.",
-    },
-    {
-      num: "02",
-      title: "Rekomendasi yang Pas",
-      desc: "Kami jelaskan apa yang perlu diperbaiki dengan bahasa santai dan paket yang sesuai kebutuhan usaha.",
-    },
-    {
-      num: "03",
-      title: "Pengerjaan Cepat & Rapi",
-      desc: "Tim Ladi membangun website dan menyiapkan profil Google Anda. Ada update berkala selama proses.",
-    },
-    {
-      num: "04",
-      title: "Tayang & Pantau Hasil",
-      desc: "Bisnis Anda resmi live. Kami pandu cara pakainya dan kirimkan laporan perkembangannya setiap bulan.",
-    },
-  ];
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const lineRef = useRef<HTMLDivElement | null>(null);
+  const hasAnimatedRef = useRef(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || hasAnimatedRef.current) return;
+
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reduced) return;
+
+    const items = section.querySelectorAll("[data-process-step]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && !hasAnimatedRef.current) {
+          hasAnimatedRef.current = true;
+
+          if (lineRef.current) {
+            animate(lineRef.current, {
+              scaleX: [0, 1],
+              duration: 750,
+              ease: "outQuart",
+            });
+          }
+
+          animate(items, {
+            opacity: [0, 1],
+            y: [16, 0],
+            duration: 500,
+            delay: stagger(90),
+            ease: "outCubic",
+          });
+
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="metodologi" className="py-24 md:py-32 bg-white border-b border-slate-200">
+    <section
+      ref={sectionRef}
+      id="metodologi"
+      className="py-24 md:py-28 bg-white bg-ladi-dots"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="section-sublabel">
-            CARA KERJA LADI
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f172a] tracking-tight mt-2">
-            Praktis, Cepat, <span className="text-[#1853a7]">Tanpa Ribet</span>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#c2410c]">
+            Cara Kerja
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight mt-2">
+            Empat langkah sederhana
           </h2>
-          <div className="decorative-line-center" />
-          <p className="text-slate-600 text-base sm:text-lg">
-            Semua tahapan teknis diurus oleh tim Ladi. Anda tinggal melihat hasilnya.
+          <p className="text-slate-600 text-base mt-3">
+            Semua tahap teknis dikerjakan tim Ladi. Anda tinggal pantau progresnya.
           </p>
         </div>
 
-        {/* 4 Steps with Connecting Dotted Line */}
         <div className="relative">
-          <div className="hidden lg:block absolute top-10 left-[10%] right-[10%] h-[2px] border-t-2 border-dashed border-[#1853a7]/30 z-0" />
+          <div
+            ref={lineRef}
+            aria-hidden="true"
+            className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-px bg-[#1853a7]/25 origin-left"
+          />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
-            {steps.map((step, idx) => (
-              <div key={step.num} className="text-center flex flex-col items-center">
-                <div className="relative mb-5">
-                  <div className="w-20 h-20 rounded-2xl bg-[#1853a7] text-white flex items-center justify-center font-extrabold text-2xl shadow-md shadow-[#1853a7]/20">
-                    {step.num}
-                  </div>
-                  <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#c2410c] text-white text-xs font-bold flex items-center justify-center shadow">
-                    {idx + 1}
-                  </span>
-                </div>
-
-                <h3 className="text-lg font-bold text-slate-900 mb-2">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative z-10">
+            {steps.map((step) => (
+              <li
+                key={step.num}
+                data-process-step
+                className="rounded-2xl bg-white border border-slate-200/90 p-6 flex flex-col items-start lg:items-center lg:text-center shadow-[0_8px_24px_-16px_rgba(15,23,42,0.12)]"
+              >
+                <span className="w-11 h-11 rounded-full bg-[#1853a7] text-white flex items-center justify-center font-bold text-sm mb-4">
+                  {step.num}
+                </span>
+                <h3 className="text-base font-bold text-slate-900 mb-2">
                   {step.title}
                 </h3>
-
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xs">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   {step.desc}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
 
-        {/* Simple Guarantee Box */}
-        <div className="mt-16 p-6 rounded-2xl bg-[#f8fafc] border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-full bg-orange-100 text-[#c2410c] flex items-center justify-center font-bold text-lg shrink-0">
-              🛡️
+        <div className="mt-12 p-6 sm:p-8 rounded-[28px] bg-[#0f172a] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-lg">
+          <div className="flex items-start gap-3.5">
+            <span className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+              <ShieldCheck
+                className="w-5 h-5 text-[#fa824b]"
+                aria-hidden="true"
+              />
             </span>
             <div>
-              <div className="text-sm font-bold text-slate-900">Sistem DP 50% & Demo Sebelum Launching</div>
-              <div className="text-xs text-slate-600">Anda melihat hasil jadinya terlebih dahulu sebelum melakukan pelunasan.</div>
+              <div className="text-base font-bold text-white">
+                DP 50% &amp; demo sebelum tayang
+              </div>
+              <p className="text-sm text-slate-300 mt-0.5">
+                Anda bisa melihat hasil jadinya terlebih dahulu sebelum pelunasan.
+              </p>
             </div>
           </div>
 
           <a
             href="#konsultasi"
-            aria-label="Mulai konsultasi usaha dari langkah 1"
-            className="px-6 py-3 rounded-full bg-[#1853a7] hover:bg-[#0f3d7d] text-white font-bold text-xs uppercase tracking-wider transition-all"
+            className={`${buttonVariants({ variant: "default", size: "default" })} rounded-full px-6 shrink-0`}
           >
-            Mulai dari Langkah 1 →
+            Mulai Audit Gratis
           </a>
         </div>
       </div>
