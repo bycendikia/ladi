@@ -26,13 +26,9 @@ import {
   getOrders,
   getTemplates,
 } from "@/app/lib/storage";
-import { checkDbConnection } from "@/app/lib/mysql";
 import { verifyToken } from "@/app/lib/auth";
-import LadiLogo from "../components/LadiLogo";
-import AdminLogoutButton from "@/app/components/AdminLogoutButton";
 import SecurityLockoutWidget from "@/app/components/SecurityLockoutWidget";
 import DesignerDashboard from "./DesignerDashboard";
-import AdminSidebarShell from "./AdminSidebarShell";
 import { getKanbanCards, getWorkTimerLogs, getActiveTimers } from "@/app/lib/kanban";
 import { cn } from "@/app/lib/utils";
 
@@ -100,7 +96,7 @@ export default async function AdminDashboardPage() {
   const isSuperAdmin = user.role === "superadmin";
   const isDesigner = user.role === "designer";
 
-  // Dedicated Designer Workspace
+  // Dedicated Designer Workspace (shell handled by app/admin/layout.tsx)
   if (isDesigner) {
     const [kanbanCards, timerLogs, activeTimers] = await Promise.all([
       getKanbanCards(),
@@ -109,39 +105,12 @@ export default async function AdminDashboardPage() {
     ]);
 
     return (
-      <div className="min-h-screen bg-zinc-50 text-zinc-950">
-        <header className="sticky top-0 z-30 h-14 bg-white border-b border-zinc-200 px-4 sm:px-8 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <LadiLogo height={26} showTagline={false} />
-            <span className="hidden sm:inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">
-              Portal Desainer
-            </span>
-          </div>
-          <div className="flex items-center gap-3 text-xs">
-            <span className="hidden md:inline text-zinc-600">
-              {user.name || user.username}
-            </span>
-            <Link
-              href="/"
-              target="_blank"
-              className="inline-flex items-center gap-1 h-8 px-3 rounded-md border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 font-medium"
-            >
-              <span>Lihat Web</span>
-              <ExternalLink className="w-3 h-3" aria-hidden="true" />
-            </Link>
-            <AdminLogoutButton />
-          </div>
-        </header>
-
-        <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8">
-          <DesignerDashboard
-            initialCards={kanbanCards}
-            initialTimerLogs={timerLogs}
-            initialActiveTimers={activeTimers}
-            currentUser={user}
-          />
-        </main>
-      </div>
+      <DesignerDashboard
+        initialCards={kanbanCards}
+        initialTimerLogs={timerLogs}
+        initialActiveTimers={activeTimers}
+        currentUser={user}
+      />
     );
   }
 
@@ -152,7 +121,6 @@ export default async function AdminDashboardPage() {
     allTeam,
     allPackages,
     allOrders,
-    dbStatus,
     allTemplates,
   ] = await Promise.all([
     getBlogs(10, true),
@@ -161,7 +129,6 @@ export default async function AdminDashboardPage() {
     getTeamMembers(true),
     getServicePackages(true),
     getOrders(),
-    checkDbConnection(),
     getTemplates(),
   ]);
 
@@ -179,11 +146,6 @@ export default async function AdminDashboardPage() {
   );
 
   return (
-    <AdminSidebarShell
-      user={user}
-      dbConnected={dbStatus.connected}
-      waitingOrdersCount={waitingOrdersCount}
-    >
       <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -604,6 +566,5 @@ export default async function AdminDashboardPage() {
           </div>
         )}
       </div>
-    </AdminSidebarShell>
   );
 }

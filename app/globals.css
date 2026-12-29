@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --ladi-blue: #1853a7;
@@ -473,4 +474,98 @@ h1, h2, h3, h4, h5, h6 {
 .prose table tbody tr:hover {
   background-color: #f1f5f9;
   transition: background-color 0.15s ease;
+}
+
+/* ==========================================
+   SHADCN ADMIN SHELL (Unified Light & Dark)
+   ========================================== */
+.admin-shell [data-admin-content] > div > header[class*="bg-[#0f172a]"] {
+  display: none;
+}
+
+.admin-shell [data-admin-content] > .min-h-screen {
+  min-height: auto !important;
+  background-color: transparent !important;
+}
+
+.admin-shell [data-admin-content] main {
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+.admin-shell.dark [data-admin-content] {
+  color: #f4f4f5;
+}
+
+.admin-shell.dark [data-admin-content] .bg-white {
+  background-color: #18181b !important;
+}
+
+.admin-shell.dark [data-admin-content] .bg-\[\#f8fafc\],
+.admin-shell.dark [data-admin-content] .bg-slate-50,
+.admin-shell.dark [data-admin-content] .bg-slate-50\/50,
+.admin-shell.dark [data-admin-content] .bg-slate-50\/60,
+.admin-shell.dark [data-admin-content] .bg-zinc-50 {
+  background-color: #09090b !important;
+}
+
+.admin-shell.dark [data-admin-content] .bg-slate-100,
+.admin-shell.dark [data-admin-content] .bg-zinc-100 {
+  background-color: #27272a !important;
+}
+
+.admin-shell.dark [data-admin-content] .border-slate-100,
+.admin-shell.dark [data-admin-content] .border-slate-200,
+.admin-shell.dark [data-admin-content] .border-slate-200\/80,
+.admin-shell.dark [data-admin-content] .border-slate-300,
+.admin-shell.dark [data-admin-content] .border-zinc-100,
+.admin-shell.dark [data-admin-content] .border-zinc-200 {
+  border-color: #27272a !important;
+}
+
+.admin-shell.dark [data-admin-content] .divide-slate-100 > :not(:first-child),
+.admin-shell.dark [data-admin-content] .divide-slate-200 > :not(:first-child),
+.admin-shell.dark [data-admin-content] .divide-zinc-100 > :not(:first-child) {
+  border-color: #27272a !important;
+}
+
+.admin-shell.dark [data-admin-content] .text-slate-900,
+.admin-shell.dark [data-admin-content] .text-slate-950,
+.admin-shell.dark [data-admin-content] .text-\[\#0f172a\],
+.admin-shell.dark [data-admin-content] .text-zinc-900,
+.admin-shell.dark [data-admin-content] .text-zinc-950 {
+  color: #fafafa !important;
+}
+
+.admin-shell.dark [data-admin-content] .text-slate-800,
+.admin-shell.dark [data-admin-content] .text-slate-700,
+.admin-shell.dark [data-admin-content] .text-zinc-700,
+.admin-shell.dark [data-admin-content] .text-zinc-800 {
+  color: #e4e4e7 !important;
+}
+
+.admin-shell.dark [data-admin-content] .text-slate-600,
+.admin-shell.dark [data-admin-content] .text-slate-500,
+.admin-shell.dark [data-admin-content] .text-zinc-500,
+.admin-shell.dark [data-admin-content] .text-zinc-600 {
+  color: #a1a1aa !important;
+}
+
+.admin-shell.dark [data-admin-content] input,
+.admin-shell.dark [data-admin-content] textarea,
+.admin-shell.dark [data-admin-content] select {
+  background-color: #09090b !important;
+  color: #fafafa !important;
+  border-color: #3f3f46 !important;
+}
+
+.admin-shell.dark [data-admin-content] table thead tr {
+  background-color: #27272a !important;
+}
+
+.admin-shell.dark [data-admin-content] .hover\:bg-slate-50:hover,
+.admin-shell.dark [data-admin-content] .hover\:bg-slate-100:hover,
+.admin-shell.dark [data-admin-content] .hover\:bg-slate-200:hover,
+.admin-shell.dark [data-admin-content] .hover\:bg-zinc-50:hover {
+  background-color: #27272a !important;
 }
