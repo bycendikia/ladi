@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import HeroSlider from "./components/HeroSlider";
 import AboutSection from "./components/AboutSection";
 import ServicesSection from "./components/ServicesSection";
+import ReadyMadeSection from "./components/ReadyMadeSection";
 import ProcessSection from "./components/ProcessSection";
 import ShowcaseSection from "./components/ShowcaseSection";
 import WhyChooseSection from "./components/WhyChooseSection";
@@ -13,6 +14,7 @@ import TestimonialsSection from "./components/TestimonialsSection";
 import BlogSection from "./components/BlogSection";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
+import LadiAssistant from "./components/LadiAssistant";
 
 import { getServicePackages } from "./lib/storage";
 
@@ -40,6 +42,9 @@ export default async function Home() {
 
         {/* 5. Services & DPS Packages */}
         <ServicesSection packages={packages} />
+
+        {/* 5b. Ready-Made Products (Web Siap Pakai) */}
+        <ReadyMadeSection />
 
         {/* 6. Process (Cara Kerja) */}
         <ProcessSection />
@@ -71,6 +76,9 @@ export default async function Home() {
 
       {/* Floating WhatsApp Action */}
       <WhatsAppButton />
+
+      {/* Floating Ladi AI Assistant */}
+      <LadiAssistant />
     </>
   );
 }

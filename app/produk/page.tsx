@@ -1,32 +1,19 @@
 import Link from "next/link";
-import { ExternalLink, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import TopBar from "../components/TopBar";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
 import { Badge } from "../components/ui/badge";
 import { buttonVariants } from "../components/ui/button";
+import { readyMadeProducts } from "../lib/readyMade";
 
 export const metadata = {
   title: "Web Siap Pakai | Ladi (Layanan Digital)",
   description:
     "Kumpulan website jadi dari Ladi yang siap dipakai dan dipasang untuk organisasi atau usaha, termasuk OSISHub.",
 };
-
-// shortcut: inline catalog, move to DB/API when ready-made products exceed 5 items
-const products = [
-  {
-    id: "osishub",
-    category: "Organisasi & Sekolah",
-    name: "OSISHub",
-    tagline: "Website siap pakai untuk OSIS & kegiatan sekolah",
-    description:
-      "Sistem website yang sudah jadi dan tinggal disesuaikan dengan identitas sekolah atau kepengurusan OSIS Anda. Bisa dicek langsung lewat demo live sebelum memesan.",
-    demoUrl: "https://osishub.layanandigital.id",
-    waMessage:
-      "Halo Ladi, saya tertarik dengan produk Web Siap Pakai OSISHub (osishub.layanandigital.id). Boleh info harga dan opsi pemasangannya?",
-  },
-];
 
 export default function ProdukPage() {
   return (
@@ -36,7 +23,7 @@ export default function ProdukPage() {
 
       <main className="bg-[#f8fafc] text-[#0f172a]">
         <section className="bg-[#0f172a] text-white py-16 lg:py-20 border-b border-slate-800">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-[#fa824b]">
               Produk Jadi
             </p>
@@ -44,64 +31,89 @@ export default function ProdukPage() {
               Web Siap Pakai
             </h1>
             <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-              Website yang sudah selesai dibuat dan siap disesuaikan untuk sekolah, organisasi, atau usaha Anda. Lihat demonya langsung sebelum membeli.
+              Website yang sudah selesai dibuat dan siap disesuaikan untuk sekolah, organisasi, atau usaha Anda. Lihat demonya langsung dan pesan online.
             </p>
           </div>
         </section>
 
         <section className="py-16 md:py-20">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div className="grid grid-cols-1 gap-6">
-              {products.map((product) => (
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="space-y-6">
+              {readyMadeProducts.map((product) => (
                 <article
-                  key={product.id}
-                  className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
+                  key={product.slug}
+                  className="rounded-2xl bg-white border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12"
                 >
-                  <div className="space-y-2.5 max-w-2xl">
-                    <Badge variant="default">{product.category}</Badge>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight">
-                      {product.name}
-                    </h2>
-                    <p className="text-sm font-semibold text-[#1853a7]">
-                      {product.tagline}
-                    </p>
-                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                      {product.description}
-                    </p>
-                    <p className="text-xs text-slate-600 pt-1">
-                      Demo:{" "}
+                  <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] bg-slate-100 border-b lg:border-b-0 lg:border-r border-slate-200">
+                    <Image
+                      src={product.image}
+                      alt={product.imageAlt}
+                      fill
+                      className="object-cover object-top"
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                    />
+                  </div>
+
+                  <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="default">{product.category}</Badge>
+                        <Badge variant="success">Siap Dipesan</Badge>
+                      </div>
+
+                      <div>
+                        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight">
+                          {product.name}
+                        </h2>
+                        <p className="text-sm font-semibold text-[#1853a7] mt-1">
+                          {product.tagline}
+                        </p>
+                      </div>
+
+                      <p className="text-sm text-slate-600 leading-relaxed">
+                        {product.description}
+                      </p>
+
+                      <ul className="space-y-2">
+                        {product.features.map((feat) => (
+                          <li
+                            key={feat}
+                            className="flex items-start gap-2.5 text-sm text-slate-700"
+                          >
+                            <Check
+                              className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"
+                              aria-hidden="true"
+                            />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-2.5 pt-4 border-t border-slate-100">
+                      <Link
+                        href={`/produk/${product.slug}`}
+                        className={buttonVariants({
+                          variant: "default",
+                          className: "flex-1",
+                        })}
+                      >
+                        <span>Pesan Sekarang</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
                       <a
                         href={product.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-[#1853a7] hover:underline"
+                        className={buttonVariants({
+                          variant: "outline",
+                          className: "flex-1",
+                        })}
                       >
-                        osishub.layanandigital.id
+                        <span>Live Demo</span>
+                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
                       </a>
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
-                    <a
-                      href={product.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={buttonVariants({ variant: "primary" })}
-                    >
-                      <span>Lihat Live Demo</span>
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    </a>
-                    <a
-                      href={`https://wa.me/6282112477119?text=${encodeURIComponent(
-                        product.waMessage
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={buttonVariants({ variant: "default" })}
-                    >
-                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                      <span>Tanya Harga &amp; Beli</span>
-                    </a>
+                    </div>
                   </div>
                 </article>
               ))}
