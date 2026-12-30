@@ -1,11 +1,12 @@
-import { Check, ExternalLink, Snowflake, BookOpen, Compass } from "lucide-react";
+import Image from "next/image";
+import { Check, ExternalLink } from "lucide-react";
 import TopBar from "../components/TopBar";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
 import { Badge } from "../components/ui/badge";
 import { buttonVariants } from "../components/ui/button";
-import { dearPagePackages } from "../lib/dearPage";
+import { dearPagePackages, dearPageThemes } from "../lib/dearPage";
 import DearPageOrderForm from "./DearPageOrderForm";
 
 export const metadata = {
@@ -13,36 +14,6 @@ export const metadata = {
   description:
     "Kirim ucapan ulang tahun, anniversary, wisuda, atau kilas balik lewat halaman web pribadi. Mulai dari Rp15.000 dengan 3 pilihan tema interaktif.",
 };
-
-const themes = [
-  {
-    name: "3D Snow Globe",
-    badge: "Interaktif 3D",
-    desc: "Halaman bola salju 3D yang bisa diputar dan diguncang. Mendukung foto kepala cut-out untuk dua orang hingga grup, album foto per bab, dan form pesan yang bisa diunduh menjadi gambar.",
-    bestFor: "Ucapan akhir tahun, kado grup, atau rangkuman momen bersama teman.",
-    demoUrl: "https://year-end-globe.vercel.app",
-    cta: "Buka Demo Snow Globe",
-    icon: Snowflake,
-  },
-  {
-    name: "Ladi Rewind Story",
-    badge: "Kilas Balik",
-    desc: "Halaman scroll kilas balik tahunan dengan galeri pencapaian, kartu pesan penyemangat, dan nuansa biru Ladi.",
-    bestFor: "Ulang tahun, wisuda, atau merayakan target baru di 2027.",
-    demoUrl: "https://ladi-rewind-2027.vercel.app",
-    cta: "Buka Demo Rewind",
-    icon: BookOpen,
-  },
-  {
-    name: "Dear Page World",
-    badge: "Mobile Friendly",
-    desc: "Halaman dunia mini bergaya guntingan kertas dengan 5 stasiun cerita, mode siang dan malam, karakter berjalan dari foto wajah sendiri, serta pembuat kartu IG Story (9:16) dan IG Feed (4:5).",
-    bestFor: "Kado personal yang ringan dibuka di HP dan langsung bisa dibagikan ke media sosial.",
-    demoUrl: "https://dear-page-world.vercel.app",
-    cta: "Buka Demo World",
-    icon: Compass,
-  },
-];
 
 const slides = [
   { no: "01", title: "Cover Pembuka", desc: "Judul personal dan nama pengirim dengan tombol buka halaman yang memicu musik latar." },
@@ -137,20 +108,30 @@ export default function DearPageLanding() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {themes.map((t) => {
-                const Icon = t.icon;
-                return (
-                  <article
-                    key={t.name}
-                    className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between gap-6"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="w-10 h-10 rounded-lg bg-[#1853a7]/10 text-[#1853a7] flex items-center justify-center">
-                          <Icon className="w-5 h-5" aria-hidden="true" />
-                        </span>
-                        <Badge variant="default">{t.badge}</Badge>
-                      </div>
+              {dearPageThemes.map((t) => (
+                <article
+                  key={t.id}
+                  className="rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between group"
+                >
+                  <div>
+                    <a
+                      href={t.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block relative aspect-[16/10] w-full bg-slate-100 border-b border-slate-200 overflow-hidden"
+                      aria-label={`Buka demo ${t.name}`}
+                    >
+                      <Image
+                        src={t.image}
+                        alt={t.imageAlt}
+                        fill
+                        className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                      />
+                    </a>
+
+                    <div className="p-6 space-y-3">
+                      <Badge variant="default">{t.badge}</Badge>
                       <h3 className="text-xl font-bold text-slate-900">
                         {t.name}
                       </h3>
@@ -162,9 +143,11 @@ export default function DearPageLanding() {
                         {t.bestFor}
                       </p>
                     </div>
+                  </div>
 
+                  <div className="px-6 pb-6">
                     <a
-                      href={t.demoUrl}
+                      href={t.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={buttonVariants({
@@ -175,9 +158,9 @@ export default function DearPageLanding() {
                       <span>{t.cta}</span>
                       <ExternalLink className="w-4 h-4" aria-hidden="true" />
                     </a>
-                  </article>
-                );
-              })}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
