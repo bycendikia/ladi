@@ -13,6 +13,7 @@ import {
   Blocks,
   Layers,
   Store,
+  Gift,
   Building2,
   Newspaper,
   Calendar,
@@ -28,6 +29,12 @@ const serviceLinks = [
     label: "Web Siap Pakai",
     desc: "Produk jadi siap pakai, termasuk OSISHub",
     icon: Store,
+  },
+  {
+    href: "/dearpage",
+    label: "Dear Page (Web Hadiah)",
+    desc: "Web ucapan & kado mulai Rp15.000",
+    icon: Gift,
   },
   {
     href: "/pricing",
@@ -124,6 +131,7 @@ export default function Navbar() {
 
   const isServicesActive =
     pathname.startsWith("/produk") ||
+    pathname.startsWith("/dearpage") ||
     pathname.startsWith("/pricing") ||
     pathname.startsWith("/builder") ||
     pathname.startsWith("/services") ||

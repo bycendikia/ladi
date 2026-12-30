@@ -4,6 +4,7 @@ import HeroSlider from "./components/HeroSlider";
 import AboutSection from "./components/AboutSection";
 import ServicesSection from "./components/ServicesSection";
 import ReadyMadeSection from "./components/ReadyMadeSection";
+import DearPageSection from "./components/DearPageSection";
 import ProcessSection from "./components/ProcessSection";
 import ShowcaseSection from "./components/ShowcaseSection";
 import WhyChooseSection from "./components/WhyChooseSection";
@@ -45,6 +46,9 @@ export default async function Home() {
 
         {/* 5b. Ready-Made Products (Web Siap Pakai) */}
         <ReadyMadeSection />
+
+        {/* 5c. Dear Page (Web Hadiah & Ucapan) */}
+        <DearPageSection />
 
         {/* 6. Process (Cara Kerja) */}
         <ProcessSection />

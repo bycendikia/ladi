@@ -29,6 +29,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/dearpage" className="hover:text-white transition-colors">
+                  Dear Page (Hadiah)
+                </Link>
+              </li>
+              <li>
                 <Link href="/pricing" className="hover:text-white transition-colors">
                   Paket Harga
                 </Link>
