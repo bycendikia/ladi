@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Check, ExternalLink, MessageCircle, AlertCircle } from "lucide-react";
-import { Button, buttonVariants } from "@/app/components/ui/button";
-import { cn } from "@/app/lib/utils";
 import { dearPagePackages, dearPageThemes } from "@/app/lib/dearPage";
+import { cn } from "@/app/lib/utils";
 
 const occasionOptions = [
   "Ulang Tahun",
@@ -24,15 +23,29 @@ function formatRupiah(amount: number) {
   }).format(amount);
 }
 
-export default function DearPageOrderForm() {
+interface DearPageOrderFormProps {
+  selectedPackageId?: string;
+  onPackageChange?: (id: string) => void;
+}
+
+export default function DearPageOrderForm({
+  selectedPackageId,
+  onPackageChange,
+}: DearPageOrderFormProps) {
+  const [internalPkgId, setInternalPkgId] = useState("soulmate");
+  const activePackageId = selectedPackageId ?? internalPkgId;
+
+  const setPackageId = (id: string) => {
+    setInternalPkgId(id);
+    onPackageChange?.(id);
+  };
+
   const [form, setForm] = useState({
-    package_id: "personal",
     theme_id: "snow-globe",
     occasion: "Ulang Tahun",
     recipient_name: "",
     customer_name: "",
     customer_phone: "",
-    customer_email: "",
     target_date: "",
     photo_link: "",
     music_request: "",
@@ -49,7 +62,7 @@ export default function DearPageOrderForm() {
   } | null>(null);
 
   const selectedPkg =
-    dearPagePackages.find((p) => p.id === form.package_id) || dearPagePackages[0];
+    dearPagePackages.find((p) => p.id === activePackageId) || dearPagePackages[0];
   const selectedTheme =
     dearPageThemes.find((t) => t.id === form.theme_id) || dearPageThemes[0];
 
@@ -65,7 +78,11 @@ export default function DearPageOrderForm() {
       `Nama Penerima: ${form.recipient_name}`,
       `Target Dipakai: ${form.target_date || "-"}`,
       `Link Foto (Drive/Cloud): ${form.photo_link || "Akan dikirim via WA"}`,
-      `Request Lagu: ${form.music_request || "Musik bawaan"}`,
+      `Request Lagu: ${
+        selectedPkg.id === "personal"
+          ? "Musik bawaan"
+          : form.music_request || "Musik bawaan"
+      }`,
       `Pesan / Ucapan: ${form.message_text || "Akan dikirim via WA"}`,
     ];
 
@@ -79,7 +96,6 @@ export default function DearPageOrderForm() {
           package_price: selectedPkg.price,
           customer_name: form.customer_name,
           customer_phone: form.customer_phone,
-          customer_email: form.customer_email,
           business_name: `Untuk: ${form.recipient_name} (${form.occasion})`,
           business_category: "Dear Page Gift",
           domain_requested: "",
@@ -93,11 +109,13 @@ export default function DearPageOrderForm() {
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        throw new Error(data.error || "Gagal menyimpan pesanan.");
+        throw new Error(data.error || "Pesanan belum tersimpan. Coba kirim ulang.");
       }
 
       const waText = encodeURIComponent(
-        `Halo Ladi, saya baru pesan Dear Page!\n\nNo. Order: ${data.order_number}\nPaket: ${selectedPkg.name} (${selectedPkg.priceLabel})\nTema: ${selectedTheme.name}\nMomen: ${form.occasion}\nNama Pengirim: ${form.customer_name}\nUntuk (Penerima): ${form.recipient_name}\nTarget Dipakai: ${form.target_date || "-"}\nLink Foto: ${form.photo_link || "Saya kirim via chat ini"}\nRequest Lagu: ${form.music_request || "Bawaan"}\nMetode Bayar: ${form.payment_method}\nPesan Utama: ${form.message_text || "-"}\n\nMohon info pembayaran dan proses selanjutnya.`
+        `Halo Ladi, saya baru pesan Dear Page!\n\nNo. Order: ${data.order_number}\nPaket: ${selectedPkg.name} (${selectedPkg.priceLabel})\nTema: ${selectedTheme.name}\nMomen: ${form.occasion}\nNama Pengirim: ${form.customer_name}\nUntuk (Penerima): ${form.recipient_name}\nTarget Dipakai: ${form.target_date || "-"}\nLink Foto: ${form.photo_link || "Saya kirim lewat chat ini"}\nRequest Lagu: ${
+          selectedPkg.id === "personal" ? "Bawaan" : form.music_request || "Bawaan"
+        }\nMetode Bayar: ${form.payment_method}\nPesan Utama: ${form.message_text || "-"}\n\nMohon kirim info pembayaran dan langkah selanjutnya.`
       );
 
       setOrderResult({
@@ -109,7 +127,7 @@ export default function DearPageOrderForm() {
       setError(
         err instanceof Error
           ? err.message
-          : "Terjadi kendala saat memproses pesanan."
+          : "Terjadi kendala saat menyimpan pesanan."
       );
     } finally {
       setSubmitting(false);
@@ -118,18 +136,18 @@ export default function DearPageOrderForm() {
 
   if (orderResult) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-white p-6 sm:p-8 space-y-5">
+      <div className="rounded-2xl border-2 border-[#0f172a] bg-white p-6 sm:p-8 shadow-[6px_6px_0_#0f172a] space-y-5">
         <div className="flex items-start gap-3">
-          <span className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+          <span className="w-11 h-11 rounded-xl border-2 border-[#0f172a] bg-[#bbf7d0] text-[#0f172a] flex items-center justify-center shrink-0">
             <Check className="w-5 h-5" aria-hidden="true" />
           </span>
           <div>
-            <h3 className="text-xl font-bold text-slate-900">
-              Pesanan Dear Page berhasil dibuat
+            <h3 className="text-xl font-extrabold text-[#0f172a]">
+              Pesanan Dear Page sudah tercatat
             </h3>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-slate-700 mt-1">
               Nomor pesanan:{" "}
-              <span className="font-mono font-bold text-slate-900">
+              <span className="font-mono font-bold text-[#1853a7]">
                 {orderResult.order_number}
               </span>{" "}
               ({selectedPkg.name}, {formatRupiah(selectedPkg.price)})
@@ -137,25 +155,25 @@ export default function DearPageOrderForm() {
           </div>
         </div>
 
-        <p className="text-sm text-slate-600 leading-relaxed">
-          Pesanan sudah tersimpan di sistem Ladi. Lanjut ke WhatsApp untuk kirim foto (jika belum melampirkan link Drive) dan konfirmasi pembayaran.
+        <p className="text-sm text-slate-700 leading-relaxed">
+          Tim Ladi sudah menerima data pesanan Anda. Lanjut ke WhatsApp untuk mengirim foto (bila belum menaruh link Drive) dan mengonfirmasi pembayaran.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <div className="flex flex-col sm:flex-row gap-3 pt-1">
           <a
             href={orderResult.wa_url}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonVariants({ variant: "default", className: "flex-1" })}
+            className="flex-1 min-h-[48px] px-5 rounded-xl border-2 border-[#0f172a] bg-[#fa824b] hover:bg-[#f06e33] text-[#0f172a] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-[3px_3px_0_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
           >
             <MessageCircle className="w-4 h-4" aria-hidden="true" />
             <span>Kirim ke WhatsApp</span>
           </a>
           <Link
             href={orderResult.redirect_url}
-            className={buttonVariants({ variant: "outline", className: "flex-1" })}
+            className="flex-1 min-h-[48px] px-5 rounded-xl border-2 border-[#0f172a] bg-white hover:bg-slate-50 text-[#0f172a] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-[3px_3px_0_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
           >
-            <span>Lihat Status &amp; Invoice</span>
+            <span>Lihat status &amp; invoice</span>
             <ExternalLink className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
@@ -163,23 +181,28 @@ export default function DearPageOrderForm() {
     );
   }
 
+  const inputClass =
+    "w-full h-11 px-3.5 rounded-xl border-2 border-[#0f172a] text-sm bg-white text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#1853a7]";
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6"
+      className="rounded-2xl border-2 border-[#0f172a] bg-white p-6 sm:p-8 shadow-[6px_6px_0_#0f172a] space-y-6"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b-2 border-[#0f172a]/10">
         <div>
-          <h3 className="text-xl font-bold text-slate-900">
-            Form Pesan Dear Page
+          <h3 className="text-xl font-extrabold text-[#0f172a]">
+            Form pemesanan Dear Page
           </h3>
           <p className="text-sm text-slate-600 mt-0.5">
-            Pilih paket dan tema, lalu isi detail penerima. Kami kirim link aktif setelah selesai.
+            Pilih paket, tema, dan isi nama penerima. Kami siapkan link aktifnya.
           </p>
         </div>
-        <div className="sm:text-right shrink-0">
-          <span className="text-xs text-slate-500 block">Total Paket</span>
-          <span className="text-xl font-extrabold text-[#1853a7]">
+        <div className="inline-flex sm:flex-col items-baseline sm:items-end gap-2 sm:gap-0 px-3.5 py-2 rounded-xl border-2 border-[#0f172a] bg-[#fef9c3] shrink-0">
+          <span className="text-[11px] font-bold uppercase text-slate-700">
+            Total
+          </span>
+          <span className="text-lg font-extrabold text-[#0f172a]">
             {formatRupiah(selectedPkg.price)}
           </span>
         </div>
@@ -188,7 +211,7 @@ export default function DearPageOrderForm() {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-800"
+          className="flex items-start gap-2.5 rounded-xl border-2 border-red-700 bg-red-50 p-3.5 text-sm font-medium text-red-900"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{error}</span>
@@ -197,25 +220,25 @@ export default function DearPageOrderForm() {
 
       {/* 1. Paket */}
       <fieldset className="space-y-3">
-        <legend className="text-xs font-bold uppercase tracking-wider text-slate-500">
-          1. Pilih Paket
+        <legend className="text-xs font-extrabold uppercase tracking-wider text-[#1853a7]">
+          1. Pilih paket
         </legend>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {dearPagePackages.map((pkg) => {
-            const active = form.package_id === pkg.id;
+            const active = activePackageId === pkg.id;
             return (
               <label
                 key={pkg.id}
                 className={cn(
-                  "flex flex-col justify-between p-4 rounded-xl border transition-colors",
+                  "flex flex-col justify-between p-4 rounded-xl border-2 transition-all",
                   active
-                    ? "border-[#1853a7] bg-blue-50/40"
-                    : "border-slate-200 hover:border-slate-300"
+                    ? "border-[#0f172a] bg-[#eff6ff] shadow-[3px_3px_0_#1853a7]"
+                    : "border-slate-300 bg-white hover:border-[#0f172a]"
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="block text-sm font-bold text-slate-900">
+                    <span className="block text-sm font-extrabold text-[#0f172a]">
                       {pkg.name}
                     </span>
                     <span className="block text-xs text-slate-600 mt-0.5">
@@ -227,8 +250,8 @@ export default function DearPageOrderForm() {
                     name="dp_package"
                     value={pkg.id}
                     checked={active}
-                    onChange={() => setForm({ ...form, package_id: pkg.id })}
-                    className="mt-1 accent-[#1853a7]"
+                    onChange={() => setPackageId(pkg.id)}
+                    className="mt-1 accent-[#1853a7] w-4 h-4"
                   />
                 </div>
                 <span className="text-base font-extrabold text-[#1853a7] mt-3 block">
@@ -241,21 +264,21 @@ export default function DearPageOrderForm() {
       </fieldset>
 
       {/* 2. Tema & Momen */}
-      <fieldset className="space-y-4 pt-2 border-t border-slate-100">
-        <legend className="text-xs font-bold uppercase tracking-wider text-slate-500 pt-2">
-          2. Pilih Tema &amp; Momen
+      <fieldset className="space-y-4 pt-4 border-t-2 border-[#0f172a]/10">
+        <legend className="text-xs font-extrabold uppercase tracking-wider text-[#1853a7] pt-1">
+          2. Pilih tema dan momen
         </legend>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="dp-theme" className="block text-sm font-medium text-slate-800 mb-1">
-              Tema Halaman
+            <label htmlFor="dp-theme" className="block text-sm font-semibold text-[#0f172a] mb-1">
+              Tema halaman
             </label>
             <select
               id="dp-theme"
               value={form.theme_id}
               onChange={(e) => setForm({ ...form, theme_id: e.target.value })}
-              className="w-full h-11 px-3 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#1853a7] focus:ring-2 focus:ring-[#1853a7]/20"
+              className={inputClass}
             >
               {dearPageThemes.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -266,14 +289,14 @@ export default function DearPageOrderForm() {
           </div>
 
           <div>
-            <label htmlFor="dp-occasion" className="block text-sm font-medium text-slate-800 mb-1">
-              Jenis Momen
+            <label htmlFor="dp-occasion" className="block text-sm font-semibold text-[#0f172a] mb-1">
+              Jenis momen
             </label>
             <select
               id="dp-occasion"
               value={form.occasion}
               onChange={(e) => setForm({ ...form, occasion: e.target.value })}
-              className="w-full h-11 px-3 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#1853a7] focus:ring-2 focus:ring-[#1853a7]/20"
+              className={inputClass}
             >
               {occasionOptions.map((o) => (
                 <option key={o} value={o}>
@@ -286,15 +309,15 @@ export default function DearPageOrderForm() {
       </fieldset>
 
       {/* 3. Data Pengirim & Penerima */}
-      <fieldset className="space-y-4 pt-2 border-t border-slate-100">
-        <legend className="text-xs font-bold uppercase tracking-wider text-slate-500 pt-2">
-          3. Data Pengirim &amp; Penerima
+      <fieldset className="space-y-4 pt-4 border-t-2 border-[#0f172a]/10">
+        <legend className="text-xs font-extrabold uppercase tracking-wider text-[#1853a7] pt-1">
+          3. Data pengirim dan penerima
         </legend>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="dp-sender" className="block text-sm font-medium text-slate-800 mb-1">
-              Nama Anda (Pengirim) *
+            <label htmlFor="dp-sender" className="block text-sm font-semibold text-[#0f172a] mb-1">
+              Nama Anda (pengirim) *
             </label>
             <input
               id="dp-sender"
@@ -303,13 +326,13 @@ export default function DearPageOrderForm() {
               placeholder="Contoh: Dika"
               value={form.customer_name}
               onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#1853a7] focus:ring-2 focus:ring-[#1853a7]/20"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="dp-recipient" className="block text-sm font-medium text-slate-800 mb-1">
-              Nama Penerima Ucapan *
+            <label htmlFor="dp-recipient" className="block text-sm font-semibold text-[#0f172a] mb-1">
+              Nama penerima ucapan *
             </label>
             <input
               id="dp-recipient"
@@ -318,50 +341,50 @@ export default function DearPageOrderForm() {
               placeholder="Contoh: Rina / Keluarga Besar"
               value={form.recipient_name}
               onChange={(e) => setForm({ ...form, recipient_name: e.target.value })}
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#1853a7] focus:ring-2 focus:ring-[#1853a7]/20"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="dp-phone" className="block text-sm font-medium text-slate-800 mb-1">
+            <label htmlFor="dp-phone" className="block text-sm font-semibold text-[#0f172a] mb-1">
               Nomor WhatsApp Anda *
             </label>
             <input
               id="dp-phone"
               type="tel"
               required
-              placeholder="Contoh: 0812-3456-7890"
+              placeholder="0812-3456-7890"
               value={form.customer_phone}
               onChange={(e) => setForm({ ...form, customer_phone: e.target.value })}
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#1853a7] focus:ring-2 focus:ring-[#1853a7]/20"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="dp-date" className="block text-sm font-medium text-slate-800 mb-1">
-              Tanggal Acara / Target Jadi
+            <label htmlFor="dp-date" className="block text-sm font-semibold text-[#0f172a] mb-1">
+              Tanggal acara / target jadi
             </label>
             <input
               id="dp-date"
               type="date"
               value={form.target_date}
               onChange={(e) => setForm({ ...form, target_date: e.target.value })}
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#1853a7] focus:ring-2 focus:ring-[#1853a7]/20"
+              className={inputClass}
             />
           </div>
         </div>
       </fieldset>
 
       {/* 4. Konten Foto, Lagu & Ucapan */}
-      <fieldset className="space-y-4 pt-2 border-t border-slate-100">
-        <legend className="text-xs font-bold uppercase tracking-wider text-slate-500 pt-2">
-          4. Konten Ucapan (Opsional, Bisa Menyusul via WA)
+      <fieldset className="space-y-4 pt-4 border-t-2 border-[#0f172a]/10">
+        <legend className="text-xs font-extrabold uppercase tracking-wider text-[#1853a7] pt-1">
+          4. Konten ucapan (opsional, bisa menyusul di WA)
         </legend>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="dp-photos" className="block text-sm font-medium text-slate-800 mb-1">
-              Link Folder Foto (Google Drive)
+            <label htmlFor="dp-photos" className="block text-sm font-semibold text-[#0f172a] mb-1">
+              Link folder foto (Google Drive)
             </label>
             <input
               id="dp-photos"
@@ -369,53 +392,53 @@ export default function DearPageOrderForm() {
               placeholder="https://drive.google.com/..."
               value={form.photo_link}
               onChange={(e) => setForm({ ...form, photo_link: e.target.value })}
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#1853a7] focus:ring-2 focus:ring-[#1853a7]/20"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="dp-music" className="block text-sm font-medium text-slate-800 mb-1">
-              Request Lagu Latar
+            <label htmlFor="dp-music" className="block text-sm font-semibold text-[#0f172a] mb-1">
+              Request lagu latar
             </label>
             <input
               id="dp-music"
               type="text"
               placeholder={
-                form.package_id === "personal"
+                activePackageId === "personal"
                   ? "Paket Personal memakai musik bawaan"
-                  : "Judul lagu / link YouTube"
+                  : "Judul lagu atau link YouTube"
               }
-              disabled={form.package_id === "personal"}
+              disabled={activePackageId === "personal"}
               value={form.music_request}
               onChange={(e) => setForm({ ...form, music_request: e.target.value })}
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-300 text-sm bg-white disabled:bg-slate-50 disabled:text-slate-500 focus:outline-none focus:border-[#1853a7] focus:ring-2 focus:ring-[#1853a7]/20"
+              className={cn(inputClass, "disabled:bg-slate-100 disabled:text-slate-500")}
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="dp-message" className="block text-sm font-medium text-slate-800 mb-1">
-            Teks Ucapan Utama
+          <label htmlFor="dp-message" className="block text-sm font-semibold text-[#0f172a] mb-1">
+            Teks ucapan utama
           </label>
           <textarea
             id="dp-message"
             rows={3}
-            placeholder="Tulis pesan ucapan, doa, atau cerita singkat yang ingin ditampilkan di halaman."
+            placeholder="Tulis pesan ucapan, doa, atau cerita singkat yang ingin ditampilkan."
             value={form.message_text}
             onChange={(e) => setForm({ ...form, message_text: e.target.value })}
-            className="w-full p-3.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#1853a7] focus:ring-2 focus:ring-[#1853a7]/20"
+            className="w-full p-3.5 rounded-xl border-2 border-[#0f172a] text-sm bg-white text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#1853a7]"
           />
         </div>
 
         <div>
-          <label htmlFor="dp-payment" className="block text-sm font-medium text-slate-800 mb-1">
-            Metode Pembayaran
+          <label htmlFor="dp-payment" className="block text-sm font-semibold text-[#0f172a] mb-1">
+            Metode pembayaran
           </label>
           <select
             id="dp-payment"
             value={form.payment_method}
             onChange={(e) => setForm({ ...form, payment_method: e.target.value })}
-            className="w-full h-11 px-3 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#1853a7] focus:ring-2 focus:ring-[#1853a7]/20"
+            className={inputClass}
           >
             <option value="QRIS">QRIS</option>
             <option value="TRANSFER_BANK">Transfer Bank</option>
@@ -425,13 +448,17 @@ export default function DearPageOrderForm() {
       </fieldset>
 
       <div className="pt-2 space-y-2.5">
-        <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="w-full min-h-[50px] px-6 rounded-xl border-2 border-[#0f172a] bg-[#fa824b] hover:bg-[#f06e33] text-[#0f172a] font-extrabold text-base shadow-[4px_4px_0_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-60 transition-all"
+        >
           {submitting
-            ? "Menyimpan Pesanan..."
+            ? "Menyimpan pesanan..."
             : `Pesan ${selectedPkg.name} (${selectedPkg.priceLabel})`}
-        </Button>
+        </button>
         <p className="text-xs text-slate-600 text-center">
-          Tidak perlu menginstal aplikasi. Setelah selesai, Anda menerima link aktif siap dibagikan ke penerima.
+          Penerima cukup membuka link di browser HP atau laptop tanpa menginstal aplikasi.
         </p>
       </div>
     </form>
