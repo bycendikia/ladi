@@ -5,6 +5,7 @@ import AboutSection from "./components/AboutSection";
 import ServicesSection from "./components/ServicesSection";
 import ReadyMadeSection from "./components/ReadyMadeSection";
 import DearPageSection from "./components/DearPageSection";
+import LadiGiftSection from "./components/LadiGiftSection";
 import ProcessSection from "./components/ProcessSection";
 import ShowcaseSection from "./components/ShowcaseSection";
 import WhyChooseSection from "./components/WhyChooseSection";
@@ -49,6 +50,9 @@ export default async function Home() {
 
         {/* 5c. Dear Page (Web Hadiah & Ucapan) */}
         <DearPageSection />
+
+        {/* 5d. LadiGift (Gantungan Kunci Akrilik QR & NFC) */}
+        <LadiGiftSection />
 
         {/* 6. Process (Cara Kerja) */}
         <ProcessSection />

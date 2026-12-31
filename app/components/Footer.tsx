@@ -34,6 +34,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/ladigift" className="hover:text-white transition-colors">
+                  LadiGift (Ganci QR/NFC)
+                </Link>
+              </li>
+              <li>
                 <Link href="/pricing" className="hover:text-white transition-colors">
                   Paket Harga
                 </Link>

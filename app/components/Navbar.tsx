@@ -14,6 +14,7 @@ import {
   Layers,
   Store,
   Gift,
+  KeyRound,
   Building2,
   Newspaper,
   Calendar,
@@ -35,6 +36,12 @@ const serviceLinks = [
     label: "Dear Page (Web Hadiah)",
     desc: "Web ucapan & kado mulai Rp15.000",
     icon: Gift,
+  },
+  {
+    href: "/ladigift",
+    label: "LadiGift (Ganci QR & NFC)",
+    desc: "Gantungan kunci akrilik mulai Rp 8.000",
+    icon: KeyRound,
   },
   {
     href: "/pricing",
@@ -132,6 +139,7 @@ export default function Navbar() {
   const isServicesActive =
     pathname.startsWith("/produk") ||
     pathname.startsWith("/dearpage") ||
+    pathname.startsWith("/ladigift") ||
     pathname.startsWith("/pricing") ||
     pathname.startsWith("/builder") ||
     pathname.startsWith("/services") ||
