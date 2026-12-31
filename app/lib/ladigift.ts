@@ -4,76 +4,68 @@ export interface LadiGiftPackage {
   price: number;
   priceLabel: string;
   tag: string;
+  subtitle: string;
   nfc: boolean;
   qtyIncluded: number;
   summary: string;
   specs: string[];
+  tone: "yellow" | "blue" | "cream";
 }
 
 export const ladiGiftPackages: LadiGiftPackage[] = [
   {
     id: "jejak-scan",
     name: "Jejak Scan",
-    price: 8000,
-    priceLabel: "Rp 8.000",
-    tag: "QR Saja",
+    price: 9000,
+    priceLabel: "Rp 9.000",
+    tag: "Mulai dari",
+    subtitle: "Ekonomis untuk kado teman",
     nfc: false,
     qtyIncluded: 1,
-    summary: "1 ganci akrilik dua sisi dengan scan QR dan kemasan ziplock hologram polos.",
+    summary: "Ganci akrilik foto dua sisi dengan scan QR dan kemasan rapi.",
     specs: [
-      "1 gantungan kunci akrilik Arc Rectangle (4 x 5,5 cm)",
-      "Sisi depan foto personal, sisi belakang desain QR",
-      "Tanpa chip NFC",
-      "Plastik klip ziplock hologram polos (9 x 12 cm)",
+      "Ganci akrilik foto dua sisi",
+      "Plastik kemasan rapi",
+      "Scan QR menuju halaman ucapan",
+      "Hemat & praktis",
     ],
+    tone: "yellow",
   },
   {
     id: "kembar-jejak",
     name: "Kembar Jejak",
-    price: 14000,
-    priceLabel: "Rp 14.000",
-    tag: "2 Pcs · Couple",
+    price: 16000,
+    priceLabel: "Rp 16.000",
+    tag: "POPULAR",
+    subtitle: "Paket Jejak lebih hemat berdua",
     nfc: false,
     qtyIncluded: 2,
-    summary: "2 ganci akrilik dengan 1 halaman ucapan bersama via scan QR.",
+    summary: "Dapat 2 ganci foto akrilik dengan bebas custom foto masing-masing.",
     specs: [
-      "2 gantungan kunci akrilik dua sisi",
-      "1 halaman ucapan bersama (scan QR)",
-      "Tanpa chip NFC",
-      "Cocok untuk pasangan atau sahabat dekat",
+      "Dapat 2 ganci foto akrilik",
+      "Bebas custom foto masing-masing",
+      "1 halaman ucapan bersama (QR)",
+      "Paket hemat berdua",
     ],
+    tone: "blue",
   },
   {
     id: "sentuh-cerita",
     name: "Sentuh Cerita",
-    price: 17000,
-    priceLabel: "Rp 17.000",
-    tag: "QR + NFC",
+    price: 18000,
+    priceLabel: "Rp 18.000",
+    tag: "REKOMENDASI",
+    subtitle: "Tap NFC, Scan QR & Voice Note",
     nfc: true,
-    qtyIncluded: 1,
-    summary: "1 ganci akrilik lengkap dengan scan QR, tap NFC, dan kemasan rapi.",
+    qtyIncluded: 2,
+    summary: "Dapat 2 ganci foto akrilik dengan halaman ucapan, voice note, dan foto.",
     specs: [
-      "1 gantungan kunci akrilik dua sisi",
-      "Scan QR + chip NFC NTAG213/215",
-      "Cukup tempel HP ke ganci untuk membuka ucapan",
-      "Kemasan rapi siap diberikan",
+      "Dapat 2 ganci foto akrilik",
+      "Halaman ucapan + voice note + foto",
+      "Tinggal tap NFC atau scan QR",
+      "Kemasan card & foil hologram",
     ],
-  },
-  {
-    id: "kapsul-kenangan",
-    name: "Kapsul Kenangan",
-    price: 22000,
-    priceLabel: "Rp 22.000",
-    tag: "QR + NFC · Kado",
-    nfc: true,
-    qtyIncluded: 1,
-    summary: "1 ganci akrilik QR & tap NFC lengkap dengan kemasan kado.",
-    specs: [
-      "1 gantungan kunci akrilik dua sisi",
-      "Scan QR + chip NFC NTAG213/215",
-      "Kemasan kado siap serah terima",
-      "Bisa pakai desain halaman ucapan edisi spesial",
-    ],
+    tone: "cream",
   },
 ];
 

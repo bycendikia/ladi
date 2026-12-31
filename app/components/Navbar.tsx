@@ -40,7 +40,7 @@ const serviceLinks = [
   {
     href: "/ladigift",
     label: "LadiGift (Ganci QR & NFC)",
-    desc: "Gantungan kunci akrilik mulai Rp 8.000",
+    desc: "Gantungan kunci akrilik mulai Rp 9.000",
     icon: KeyRound,
   },
   {

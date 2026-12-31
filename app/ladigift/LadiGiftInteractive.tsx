@@ -147,74 +147,116 @@ export default function LadiGiftInteractive() {
               </h2>
             </div>
             <p className="text-sm text-slate-600 max-w-sm">
-              Pre-order 3 sampai 5 hari kerja setelah foto, ucapan, dan pembayaran atau DP lengkap.
+              Open PO batch awal: kirim foto &amp; ucapan dulu, baru kami proses (3 sampai 5 hari kerja).
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {ladiGiftPackages.map((pkg) => {
               const isSelected = selectedPkgId === pkg.id;
+              const isBlue = pkg.tone === "blue";
+              const isYellow = pkg.tone === "yellow";
+
               return (
                 <article
                   key={pkg.id}
                   className={cn(
-                    "flex flex-col justify-between bg-white border transition-colors",
-                    isSelected
-                      ? "border-[#1853a7]"
-                      : "border-slate-200 hover:border-slate-400"
+                    "flex flex-col justify-between border transition-colors",
+                    isBlue
+                      ? "bg-[#1853a7] text-white border-[#0f3d7d]"
+                      : isYellow
+                      ? "bg-[#fde68a]/65 text-[#0f172a] border-amber-300"
+                      : "bg-[#fff7ed] text-[#0f172a] border-slate-200",
+                    isSelected && "ring-2 ring-[#0f172a] ring-offset-2"
                   )}
                 >
                   <div className="p-6 space-y-5">
                     {/* Top row: micro tag + NFC dot */}
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded-full border border-slate-300 px-2.5 py-0.5 text-[11px] font-medium text-slate-700">
+                      <span
+                        className={cn(
+                          "inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide",
+                          isBlue
+                            ? "bg-[#0f3d7d] text-white"
+                            : isYellow
+                            ? "bg-white/80 text-slate-800"
+                            : "bg-[#fde047] text-slate-900"
+                        )}
+                      >
                         {pkg.tag}
                       </span>
                       <span
                         className={cn(
                           "w-2.5 h-2.5 rounded-full",
-                          pkg.nfc ? "bg-[#1853a7]" : "bg-[#facc15]"
+                          isBlue ? "bg-[#fde047]" : pkg.nfc ? "bg-[#1853a7]" : "bg-[#facc15]"
                         )}
                         title={pkg.nfc ? "Mendukung QR & NFC" : "QR saja"}
                       />
                     </div>
 
                     {/* Row 1: bold title left + price right */}
-                    <div className="flex items-baseline justify-between gap-2 border-b border-slate-100 pb-4">
-                      <h3 className="text-lg font-extrabold text-[#0f172a]">
-                        {pkg.name}
-                      </h3>
-                      <span className="text-base font-bold text-[#1853a7] whitespace-nowrap">
+                    <div
+                      className={cn(
+                        "flex items-baseline justify-between gap-2 border-b pb-4",
+                        isBlue ? "border-white/20" : "border-slate-900/10"
+                      )}
+                    >
+                      <div>
+                        <h3 className="text-lg font-extrabold">{pkg.name}</h3>
+                        <p
+                          className={cn(
+                            "text-xs mt-0.5",
+                            isBlue ? "text-blue-100" : "text-slate-700"
+                          )}
+                        >
+                          {pkg.subtitle}
+                        </p>
+                      </div>
+                      <span
+                        className={cn(
+                          "text-xl font-extrabold whitespace-nowrap",
+                          isBlue ? "text-white" : "text-[#0f172a]"
+                        )}
+                      >
                         {pkg.priceLabel}
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {pkg.summary}
-                    </p>
-
-                    <ul className="space-y-2 text-xs text-slate-700">
+                    <ul
+                      className={cn(
+                        "space-y-2.5 text-sm",
+                        isBlue ? "text-blue-50" : "text-slate-800"
+                      )}
+                    >
                       {pkg.specs.map((spec) => (
-                        <li key={spec} className="flex items-start gap-2">
-                          <Check
-                            className="w-3.5 h-3.5 text-[#1853a7] shrink-0 mt-0.5"
-                            aria-hidden="true"
-                          />
+                        <li key={spec} className="flex items-start gap-2.5">
+                          <span
+                            className={cn(
+                              "w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5",
+                              isBlue
+                                ? "bg-white text-[#1853a7]"
+                                : "bg-[#facc15] text-[#0f172a]"
+                            )}
+                          >
+                            <Check className="w-3 h-3" aria-hidden="true" />
+                          </span>
                           <span>{spec}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="p-4 pt-0">
+                  <div className="p-5 pt-0">
                     <button
                       type="button"
                       onClick={() => choosePackage(pkg.id)}
                       className={cn(
-                        "w-full h-11 rounded-[6px] text-xs font-semibold uppercase tracking-wider transition-colors",
-                        isSelected
+                        "w-full h-11 rounded-[6px] text-xs font-bold uppercase tracking-wider transition-colors",
+                        isBlue
+                          ? "bg-white text-[#1853a7] hover:bg-[#fef9c3] hover:text-[#0f172a]"
+                          : isSelected
                           ? "bg-[#1853a7] text-white hover:bg-[#0f3d7d]"
-                          : "border border-[#0f172a] bg-transparent text-[#0f172a] hover:bg-[#0f172a] hover:text-white"
+                          : "border border-[#0f172a] bg-white text-[#0f172a] hover:bg-[#0f172a] hover:text-white"
                       )}
                     >
                       {isSelected ? "Paket Dipilih" : `Pilih ${pkg.name}`}

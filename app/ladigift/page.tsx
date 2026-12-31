@@ -10,7 +10,7 @@ import Keychain3D from "./Keychain3D";
 import LadiGiftInteractive from "./LadiGiftInteractive";
 
 export const metadata = {
-  title: "LadiGift | Gantungan Kunci Akrilik QR & NFC Mulai Rp 8.000",
+  title: "LadiGift | Gantungan Kunci Akrilik QR & NFC Mulai Rp 9.000",
   description:
     "Gantungan kunci foto akrilik dua sisi (4 x 5,5 cm) dengan scan QR dan tap NFC menuju halaman ucapan personal di ladi.works. Pre-order 3-5 hari kerja.",
 };
@@ -49,7 +49,7 @@ export default function LadiGiftPage() {
               <div className="lg:col-span-6 space-y-6">
                 <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-[#fefce8] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-800">
                   <span className="w-2 h-2 rounded-full bg-[#1853a7]" />
-                  <span>LadiGift · Mulai Rp 8.000</span>
+                  <span>LadiGift · Mulai Rp 9.000</span>
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-[#0f172a]">
@@ -79,7 +79,7 @@ export default function LadiGiftPage() {
                     href="#paket-ladigift"
                     className="inline-flex items-center justify-center h-11 px-6 rounded-[6px] border border-[#0f172a] bg-transparent hover:bg-[#fefce8] text-[#0f172a] text-xs font-semibold uppercase tracking-wider transition-colors"
                   >
-                    Lihat 4 Paket
+                    Lihat 3 Paket
                   </a>
                 </div>
               </div>

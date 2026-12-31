@@ -34,10 +34,10 @@ export default function LadiGiftSection() {
             </h2>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Foto personal di depan, kode QR dan chip NFC di belakang yang langsung membuka halaman ucapan di browser HP. Mulai dari Rp 8.000 dengan sistem pre-order 3 sampai 5 hari kerja.
+              Foto personal di depan, kode QR dan chip NFC di belakang yang langsung membuka halaman ucapan di browser HP. Mulai dari Rp 9.000 dengan sistem pre-order 3 sampai 5 hari kerja.
             </p>
 
-            <div className="grid grid-cols-2 gap-3 text-xs border-t border-b border-slate-200 py-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs border-t border-b border-slate-200 py-4">
               {ladiGiftPackages.map((pkg) => (
                 <div key={pkg.id} className="flex items-baseline justify-between gap-2">
                   <span className="font-semibold text-slate-900">{pkg.name}</span>
